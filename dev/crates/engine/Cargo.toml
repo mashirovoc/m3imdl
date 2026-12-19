@@ -1,0 +1,13 @@
+[package]
+name = "m3-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+m3-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ureq = "3"
+sha2 = "0.10"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
