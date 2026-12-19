@@ -146,7 +146,8 @@ impl AppView {
                 div().flex().flex_col().gap_4().child(meta).child(subs)
             }
             SettingsTab::Look => {
-                let langs = vec![(tr("自動").to_string(), "auto".to_string()), ("日本語".into(), "ja".into()), ("English".into(), "en".into())];
+                let mut langs = vec![(tr("自動").to_string(), "auto".to_string())];
+                langs.extend(i18n::LANGS.iter().map(|l| (l.name().to_string(), l.code().to_string())));
                 let (ll, litems) = {
                     let cur = s.language.clone();
                     let label = langs.iter().find(|(_, v)| *v == cur).map(|(l, _)| l.clone()).unwrap_or_default();

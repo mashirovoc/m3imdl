@@ -28,7 +28,7 @@ YouTube などの URL を貼るだけで、動画も音声も、好きな画質�
 - **細かい設定**: 保存先、ファイル名テンプレート、サムネイル・タグ・字幕の埋め込み、Cookie (ブラウザから取得 / cookies.txt)、プロキシ、速度制限。
 - **エンジンの更新**: yt-dlp / ffmpeg / Deno を、設定からワンクリックで更新 (SHA256 を検証)。起動時に 1 日 1 回、自動で確認します。
 - **403 などの一時的なエラー**は、自動で再試行します。
-- ダークとライトのテーマ、日本語と英語の表示。
+- ダークとライトのテーマ。表示言語は 9 つ (日本語・English・简体中文・繁體中文・한국어・Deutsch・Français・Italiano・Español)。設定で切り替えられます。
 
 <p align="center">
   <img src="docs/screenshot-analyze.png" alt="解析と画質の選択" width="380">
@@ -96,9 +96,5 @@ bun run dev
 - [FFmpeg](https://ffmpeg.org/) (GPL。BtbN のビルドを取得して使用)
 - [Deno](https://deno.com/) (MIT)
 - [GPUI](https://www.gpui.rs/) / gpui-kit / gpui-component
-- [LINE Seed JP](https://seed.line.me/) (SIL Open Font License 1.1)
-- UI の設計は、同じ作者の [kawaiiplayer2](https://github.com/mashirovoc/kawaiiplayer2) を参考にしています。
+- [LINE Seed JP / KR / TW](https://seed.line.me/)、[Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) (SIL Open Font License 1.1)
 
-## ライセンス
-
-未設定です。決まり次第 `LICENSE` を追加します。

@@ -9,7 +9,7 @@ export interface Release {
   url: string;
 }
 
-export const RELEASES: Release[] = [{ version: "0.1.0", size: "27 MB", url: `${BASE}/0.1.0/m3imdl-setup-0.1.0.exe` }];
+export const RELEASES: Release[] = [{ version: "0.1.0", size: "53 MB", url: `${BASE}/0.1.0/m3imdl-setup-0.1.0.exe` }];
 
 /** トップページの「ダウンロード」は、いつも最新の版 */
 export const DOWNLOAD_URL = RELEASES[0].url;

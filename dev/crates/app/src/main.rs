@@ -27,7 +27,7 @@ fn main() {
     std::panic::set_hook(Box::new(|info| tracing::error!("panic: {info}")));
     gpui_kit::application().with_assets(assets::AppAssets).run(|cx| {
         gpui_kit::init(cx);
-        fonts::ensure(cx);
+        fonts::ensure(m3_core::i18n::resolve(&m3_core::settings::Settings::load().language), cx);
         let options = WindowOptions {
             window_bounds: Some(WindowBounds::Windowed(Bounds::centered(None, size(px(1100.0), px(760.0)), cx))),
             window_min_size: Some(size(px(800.0), px(560.0))),

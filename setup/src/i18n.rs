@@ -1,4 +1,4 @@
-//! 日本語・英語の文字列表 (本体と同じ言語)。
+//! 9 言語の文字列表。本体 (m3-core の i18n) と同じ言語: ja, en, zh, tw, ko, de, fr, it, es
 //! キーは日本語の原文。`{}` は、前から順に値が入る。
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -14,7 +14,7 @@ pub enum Lang {
     Es,
 }
 
-pub const LANGS: [Lang; 2] = [Lang::Ja, Lang::En];
+pub const LANGS: [Lang; 9] = [Lang::Ja, Lang::En, Lang::Zh, Lang::Tw, Lang::Ko, Lang::De, Lang::Fr, Lang::It, Lang::Es];
 
 impl Lang {
     pub fn code(self) -> &'static str {
@@ -109,21 +109,21 @@ static TABLE: &[Row] = &[
     ["自分だけ", "Just me", "仅我自己", "僅限我自己", "나만", "Nur ich", "Moi uniquement", "Solo io", "Solo yo"],
     ["このPCの全員 (管理者権限)", "Everyone on this PC (admin)", "此电脑所有用户 (管理员)", "此電腦所有使用者 (系統管理員)", "이 PC의 모든 사용자 (관리자)", "Alle Nutzer (Admin)", "Tous les utilisateurs (admin)", "Tutti gli utenti (admin)", "Todos los usuarios (admin)"],
     ["デスクトップにショートカットを作る", "Create a desktop shortcut", "创建桌面快捷方式", "建立桌面捷徑", "바탕 화면에 바로 가기 만들기", "Desktop-Verknüpfung erstellen", "Créer un raccourci sur le Bureau", "Crea un collegamento sul desktop", "Crear un acceso directo en el escritorio"],
-    ["いまの版を上書きします。設定とライブラリは、そのまま残ります。", "This replaces the installed version. Your settings and library are kept.", "将覆盖当前版本。设置和资料库会保留。", "將覆寫目前版本。設定和音樂庫會保留。", "현재 버전을 덮어씁니다. 설정과 라이브러리는 그대로 유지됩니다.", "Die installierte Version wird ersetzt. Einstellungen und Bibliothek bleiben erhalten.", "La version installée sera remplacée. Vos paramètres et votre bibliothèque sont conservés.", "La versione installata verrà sostituita. Impostazioni e libreria vengono mantenute.", "Se reemplaza la versión instalada. Tus ajustes y biblioteca se conservan."],
-    ["設定とライブラリは、ユーザーごとのフォルダ (AppData) に入り、更新しても残ります。", "Settings and library live in your AppData folder and survive updates.", "设置和资料库保存在用户的 AppData 文件夹中，更新后仍会保留。", "設定和音樂庫儲存在使用者的 AppData 資料夾中，更新後仍會保留。", "설정과 라이브러리는 사용자별 폴더(AppData)에 저장되며 업데이트해도 유지됩니다.", "Einstellungen und Bibliothek liegen im AppData-Ordner und bleiben bei Updates erhalten.", "Les paramètres et la bibliothèque sont stockés dans AppData et survivent aux mises à jour.", "Impostazioni e libreria si trovano nella cartella AppData e restano dopo gli aggiornamenti.", "Los ajustes y la biblioteca se guardan en AppData y se conservan al actualizar."],
+    ["いまの版を上書きします。設定と履歴は、そのまま残ります。", "This replaces the installed version. Your settings and history are kept.", "将覆盖当前版本。设置和历史记录会保留。", "將覆蓋目前的版本。設定和歷史記錄會保留。", "현재 버전을 덮어씁니다. 설정과 기록은 그대로 유지됩니다.", "Die installierte Version wird überschrieben. Einstellungen und Verlauf bleiben erhalten.", "Cette version remplace celle installée. Vos paramètres et votre historique sont conservés.", "Sostituisce la versione installata. Impostazioni e cronologia vengono mantenute.", "Esto reemplaza la versión instalada. Se conservan los ajustes y el historial."],
+    ["設定と履歴は、ユーザーごとのフォルダ (AppData) に入り、更新しても残ります。", "Settings and history live in your AppData folder and survive updates.", "设置和历史记录保存在用户文件夹 (AppData) 中，更新后仍会保留。", "設定和歷史記錄儲存在使用者的 AppData 資料夾中，更新後仍會保留。", "설정과 기록은 사용자별 폴더(AppData)에 저장되며 업데이트해도 유지됩니다.", "Einstellungen und Verlauf liegen im Benutzerordner (AppData) und bleiben bei Updates erhalten.", "Les paramètres et l'historique sont stockés dans le dossier utilisateur (AppData) et conservés lors des mises à jour.", "Impostazioni e cronologia sono salvate nella cartella utente (AppData) e restano dopo gli aggiornamenti.", "Los ajustes y el historial se guardan en la carpeta de usuario (AppData) y se conservan al actualizar."],
     ["インストールを押すと、Windows の許可の画面が出ます。", "Windows will ask for permission when you press Install.", "点击“安装”后，Windows 会请求授权。", "按下「安裝」後，Windows 會要求授權。", "설치를 누르면 Windows 허용 화면이 표시됩니다.", "Windows fragt nach Berechtigung, wenn Sie auf „Installieren“ klicken.", "Windows demandera l'autorisation lorsque vous cliquerez sur Installer.", "Windows chiederà l'autorizzazione quando premi Installa.", "Windows pedirá permiso al pulsar Instalar."],
     ["インストール", "Install", "安装", "安裝", "설치", "Installieren", "Installer", "Installa", "Instalar"],
     ["閉じる", "Close", "关闭", "關閉", "닫기", "Schließen", "Fermer", "Chiudi", "Cerrar"],
     ["インストールしています…", "Installing…", "正在安装…", "正在安裝…", "설치하는 중…", "Installation läuft …", "Installation en cours…", "Installazione in corso…", "Instalando…"],
     ["削除しています…", "Removing…", "正在删除…", "正在刪除…", "삭제하는 중…", "Wird entfernt …", "Suppression en cours…", "Rimozione in corso…", "Eliminando…"],
     ["インストールが終わりました", "Installation complete", "安装完成", "安裝完成", "설치가 완료되었습니다", "Installation abgeschlossen", "Installation terminée", "Installazione completata", "Instalación completada"],
-    ["さっそく、お気に入りの曲を聴いてみましょう", "Let's play some of your favorite music", "来听听你喜欢的音乐吧", "來聽聽你喜歡的音樂吧", "좋아하는 음악을 들어 보세요", "Hören Sie gleich Ihre Lieblingsmusik", "Écoutez dès maintenant votre musique préférée", "Ascolta subito la tua musica preferita", "Escucha ya tu música favorita"],
+    ["さっそく、好きな動画や音楽を保存してみましょう", "Let's download your favorite videos and music", "来保存你喜欢的视频和音乐吧", "來儲存你喜歡的影片和音樂吧", "좋아하는 동영상과 음악을 저장해 보세요", "Speichern Sie jetzt Ihre Lieblingsvideos und -musik", "Enregistrez dès maintenant vos vidéos et musiques préférées", "Salva subito i tuoi video e la tua musica preferiti", "Guarda ya tus vídeos y música favoritos"],
     ["「既定のアプリ」を開いて m3imdl を選ぶ", "Open Default apps to choose m3imdl", "打开“默认应用”并选择 m3imdl", "開啟「預設應用程式」並選擇 m3imdl", "기본 앱을 열어 m3imdl 선택", "Standard-Apps öffnen und m3imdl wählen", "Ouvrir Applications par défaut pour choisir m3imdl", "Apri App predefinite per scegliere m3imdl", "Abrir Aplicaciones predeterminadas para elegir m3imdl"],
     ["起動する", "Launch", "启动", "啟動", "실행", "Starten", "Lancer", "Avvia", "Iniciar"],
     ["インストールできませんでした", "Could not install", "无法安装", "無法安裝", "설치하지 못했습니다", "Installation fehlgeschlagen", "Échec de l'installation", "Installazione non riuscita", "No se pudo instalar"],
     ["もどる", "Back", "返回", "返回", "뒤로", "Zurück", "Retour", "Indietro", "Atrás"],
     ["{} を削除します", "Remove {}", "删除 {}", "刪除 {}", "{} 제거", "{} entfernen", "Supprimer {}", "Rimuovi {}", "Eliminar {}"],
-    ["設定・ライブラリ・キャッシュも削除する", "Also delete settings, library and caches", "同时删除设置、资料库和缓存", "同時刪除設定、音樂庫和快取", "설정, 라이브러리, 캐시도 삭제", "Einstellungen, Bibliothek und Cache ebenfalls löschen", "Supprimer aussi les paramètres, la bibliothèque et le cache", "Elimina anche impostazioni, libreria e cache", "Eliminar también ajustes, biblioteca y caché"],
+    ["設定・履歴・キャッシュも削除する", "Also delete settings, history and caches", "同时删除设置、历史记录和缓存", "同時刪除設定、歷史記錄和快取", "설정·기록·캐시도 삭제", "Auch Einstellungen, Verlauf und Caches löschen", "Supprimer aussi les paramètres, l'historique et le cache", "Elimina anche impostazioni, cronologia e cache", "Eliminar también ajustes, historial y caché"],
     ["このPCの全員向けに入っています。", "Installed for everyone on this PC.", "已为此电脑的所有用户安装。", "已為此電腦的所有使用者安裝。", "이 PC의 모든 사용자용으로 설치되어 있습니다.", "Für alle Nutzer dieses PCs installiert.", "Installé pour tous les utilisateurs de ce PC.", "Installato per tutti gli utenti di questo PC.", "Instalado para todos los usuarios de este PC."],
     ["アンインストールを押すと、Windows の許可の画面が出ます。", "Windows will ask for permission when you press Uninstall.", "点击“卸载”后，Windows 会请求授权。", "按下「解除安裝」後，Windows 會要求授權。", "제거를 누르면 Windows 허용 화면이 표시됩니다.", "Windows fragt nach Berechtigung, wenn Sie auf „Deinstallieren“ klicken.", "Windows demandera l'autorisation lorsque vous cliquerez sur Désinstaller.", "Windows chiederà l'autorizzazione quando premi Disinstalla.", "Windows pedirá permiso al pulsar Desinstalar."],
     ["アンインストール", "Uninstall", "卸载", "解除安裝", "제거", "Deinstallieren", "Désinstaller", "Disinstalla", "Desinstalar"],

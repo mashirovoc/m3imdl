@@ -120,7 +120,8 @@ dev/
 
 ## 5. 多言語
 
-- 日本語 (既定) / English を v1 で対応。キーは `i18n` テーブルに集約 (kawaiiplayer2 の方式)。KR / TW / ZH は後続
+- 9 言語に対応: 日本語 / English / 简体中文 / 繁體中文 / 한국어 / Deutsch / Français / Italiano / Español (kawaiiplayer2 と同じ)。日本語の文をキーにした翻訳表 (`i18n_table.rs`、繁體中文は `i18n_tw.rs`)
+- フォント: LINE Seed JP は常に、KR / TW / Noto Sans SC は、その言語を使うときだけ読み込む
 - 言語は OS 設定から自動判定、設定で変更可
 
 ## 6. インストーラー (`setup/`)

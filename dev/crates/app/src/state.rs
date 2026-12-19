@@ -128,6 +128,7 @@ pub struct AppView {
     pub toast: Option<(String, Instant)>,
     /// 開いているドロップダウン
     pub menu: Option<DropMenu>,
+    fonts_lang: i18n::Lang,
     pub menu_closed: Instant,
     pub focus: FocusHandle,
     tx: Sender<UiMsg>,
@@ -216,6 +217,7 @@ impl AppView {
             engine: EngineState::default(),
             toast: None,
             menu: None,
+            fonts_lang: i18n::language(),
             menu_closed: Instant::now(),
             focus: cx.focus_handle(),
             tx,
@@ -480,6 +482,13 @@ impl AppView {
 
     fn drain(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let mut dirty = false;
+        // 言語が変わったら、その言語のフォントを足す
+        let lang = i18n::language();
+        if lang != self.fonts_lang {
+            crate::fonts::ensure(lang, cx);
+            self.fonts_lang = lang;
+            dirty = true;
+        }
         while let Ok(m) = self.rx.try_recv() {
             dirty = true;
             self.handle(m, cx);

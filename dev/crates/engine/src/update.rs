@@ -141,7 +141,7 @@ fn replace(tmp: &Path, dest: &Path) -> Result<(), String> {
 pub fn update_ytdlp(progress: impl FnMut(f32)) -> Result<String, String> {
     let rel = get_json(YTDLP_API)?;
     let tag = rel.get("tag_name").and_then(|x| x.as_str()).ok_or("tag_name")?.to_string();
-    let url = asset(&rel, "yt-dlp.exe").and_then(|a| a.get("browser_download_url")).and_then(|x| x.as_str()).ok_or("yt-dlp.exe がありません")?;
+    let url = asset(&rel, "yt-dlp.exe").and_then(|a| a.get("browser_download_url")).and_then(|x| x.as_str()).ok_or(m3_core::tr_owned("yt-dlp.exe がありません"))?;
     let sums = asset(&rel, "SHA2-256SUMS").and_then(|a| a.get("browser_download_url")).and_then(|x| x.as_str()).map(text).transpose()?;
     let dir = paths::user_engine_dir();
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
@@ -150,7 +150,7 @@ pub fn update_ytdlp(progress: impl FnMut(f32)) -> Result<String, String> {
     if let Some(expect) = sums.as_deref().and_then(|s| find_hash(s, "yt-dlp.exe")) {
         if expect != hash {
             let _ = std::fs::remove_file(&tmp);
-            return Err("SHA256 が一致しません".into());
+            return Err(m3_core::tr_owned("SHA256 が一致しません"));
         }
     }
     replace(&tmp, &dir.join("yt-dlp.exe"))?;
@@ -159,7 +159,7 @@ pub fn update_ytdlp(progress: impl FnMut(f32)) -> Result<String, String> {
 
 pub fn update_ffmpeg(mut progress: impl FnMut(f32)) -> Result<String, String> {
     let rel = get_json(FFMPEG_API)?;
-    let a = asset(&rel, FFMPEG_ZIP).ok_or("ffmpeg の zip がありません")?;
+    let a = asset(&rel, FFMPEG_ZIP).ok_or(m3_core::tr_owned("ffmpeg の zip がありません"))?;
     let url = a.get("browser_download_url").and_then(|x| x.as_str()).ok_or("url")?.to_string();
     let stamp = a.get("updated_at").and_then(|x| x.as_str()).unwrap_or("").to_string();
     let sums = asset(&rel, "checksums.sha256").and_then(|a| a.get("browser_download_url")).and_then(|x| x.as_str()).map(text).transpose()?;
@@ -170,14 +170,14 @@ pub fn update_ffmpeg(mut progress: impl FnMut(f32)) -> Result<String, String> {
     if let Some(expect) = sums.as_deref().and_then(|s| find_hash(s, FFMPEG_ZIP)) {
         if expect != hash {
             let _ = std::fs::remove_file(&zip_path);
-            return Err("SHA256 が一致しません".into());
+            return Err(m3_core::tr_owned("SHA256 が一致しません"));
         }
     }
     // zip から ffmpeg.exe / ffprobe.exe だけを取り出す
     let res = (|| -> Result<(), String> {
         let mut z = zip::ZipArchive::new(std::fs::File::open(&zip_path).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
         for name in ["ffmpeg.exe", "ffprobe.exe"] {
-            let idx = (0..z.len()).find(|&i| z.name_for_index(i).and_then(|r| r.ok()).map(|n| n.ends_with(&format!("/bin/{name}"))).unwrap_or(false)).ok_or(format!("{name} が zip にありません"))?;
+            let idx = (0..z.len()).find(|&i| z.name_for_index(i).and_then(|r| r.ok()).map(|n| n.ends_with(&format!("/bin/{name}"))).unwrap_or(false)).ok_or(m3_core::tf!("{} が zip にありません", name))?;
             let tmp = dir.join(format!("{name}.part"));
             let mut out = std::fs::File::create(&tmp).map_err(|e| e.to_string())?;
             std::io::copy(&mut z.by_index(idx).map_err(|e| e.to_string())?, &mut out).map_err(|e| e.to_string())?;
@@ -201,7 +201,7 @@ pub fn deno_version() -> Option<String> {
 pub fn update_deno(mut progress: impl FnMut(f32)) -> Result<String, String> {
     let rel = get_json(DENO_API)?;
     let tag = rel.get("tag_name").and_then(|x| x.as_str()).ok_or("tag_name")?.trim_start_matches('v').to_string();
-    let url = asset(&rel, DENO_ZIP).and_then(|a| a.get("browser_download_url")).and_then(|x| x.as_str()).ok_or("deno の zip がありません")?.to_string();
+    let url = asset(&rel, DENO_ZIP).and_then(|a| a.get("browser_download_url")).and_then(|x| x.as_str()).ok_or(m3_core::tr_owned("deno の zip がありません"))?.to_string();
     let sums = asset(&rel, &format!("{DENO_ZIP}.sha256sum")).and_then(|a| a.get("browser_download_url")).and_then(|x| x.as_str()).map(text).transpose()?;
     let dir = paths::user_engine_dir();
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
@@ -210,7 +210,7 @@ pub fn update_deno(mut progress: impl FnMut(f32)) -> Result<String, String> {
     if let Some(expect) = sums.as_deref().and_then(|s| find_hash(s, DENO_ZIP)) {
         if expect != hash {
             let _ = std::fs::remove_file(&zip_path);
-            return Err("SHA256 が一致しません".into());
+            return Err(m3_core::tr_owned("SHA256 が一致しません"));
         }
     }
     let res = (|| -> Result<(), String> {

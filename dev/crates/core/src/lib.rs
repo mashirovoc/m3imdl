@@ -1,6 +1,7 @@
 pub mod history;
 pub mod i18n;
 pub mod i18n_table;
+pub mod i18n_tw;
 pub mod model;
 pub mod paths;
 pub mod settings;

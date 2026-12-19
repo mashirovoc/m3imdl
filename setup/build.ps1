@@ -14,7 +14,7 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force "$stage/assets/fonts" | Out-Null
 Copy-Item "$dev/target/release/m3imdl.exe" $stage
 Copy-Item "$dev/assets/chibi_n.png", "$dev/assets/icon.png", "$dev/assets/icon.ico" "$stage/assets"
-Copy-Item "$dev/assets/fonts/LINESeedJP_OTF_Rg.otf", "$dev/assets/fonts/LINESeedJP_OTF_Bd.otf", "$dev/assets/fonts/OFL-LINESeedJP.txt" "$stage/assets/fonts"
+Copy-Item "$dev/assets/fonts/*" "$stage/assets/fonts"
 
 $zip = "$PSScriptRoot/payload.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }

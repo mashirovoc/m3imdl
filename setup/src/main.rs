@@ -51,9 +51,22 @@ unsafe extern "system" {
 }
 
 fn system_lang() -> Lang {
-    // 日本語と英語だけ (本体と同じ)
     let id = unsafe { GetUserDefaultUILanguage() };
-    if id & 0x3ff == 0x11 { Lang::Ja } else { Lang::En }
+    // 繁体字: 台湾 0x0404 / 香港 0x0c04 / マカオ 0x1404 / 中立 0x7c04
+    if matches!(id, 0x0404 | 0x0c04 | 0x1404 | 0x7c04) {
+        return Lang::Tw;
+    }
+    // 下位 10 ビットが言語
+    match id & 0x3ff {
+        0x11 => Lang::Ja,
+        0x04 => Lang::Zh,
+        0x12 => Lang::Ko,
+        0x07 => Lang::De,
+        0x0c => Lang::Fr,
+        0x10 => Lang::It,
+        0x0a => Lang::Es,
+        _ => Lang::En,
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -483,7 +496,7 @@ if (Test-Path $desk) { Remove-Item $desk -Force }
     Ok(())
 }
 
-/// ユーザーごとのデータの削除: 設定 (%APPDATA%\m3imdl) とライブラリ・キャッシュ (%LOCALAPPDATA%\m3imdl)
+/// ユーザーごとのデータの削除: 設定 (%APPDATA%\m3imdl) と履歴・キャッシュ (%LOCALAPPDATA%\m3imdl)
 fn remove_user_data(on: bool) {
     if !on {
         return;
@@ -1101,9 +1114,9 @@ async fn run(args: Args) {
                 }
                 desktop = switch(&ui, cx0, 328.0 * u, tr(lang, "デスクトップにショートカットを作る", "Create a desktop shortcut"), desktop, m, click, u);
                 let note = if existing.is_some() {
-                    tr(lang, "いまの版を上書きします。設定とライブラリは、そのまま残ります。", "This replaces the installed version. Your settings and library are kept.")
+                    tr(lang, "いまの版を上書きします。設定と履歴は、そのまま残ります。", "This replaces the installed version. Your settings and history are kept.")
                 } else {
-                    tr(lang, "設定とライブラリは、ユーザーごとのフォルダ (AppData) に入り、更新しても残ります。", "Settings and library live in your AppData folder and survive updates.")
+                    tr(lang, "設定と履歴は、ユーザーごとのフォルダ (AppData) に入り、更新しても残ります。", "Settings and history live in your AppData folder and survive updates.")
                 };
                 let ny = ui.wrap(note, cx0, 374.0 * u, 12.0 * u, cw, 18.0 * u, th.muted);
                 if global {
@@ -1243,7 +1256,7 @@ async fn run(args: Args) {
             Page::UWelcome => {
                 ui.text(&tf!(lang, "{} を削除します", "Remove {}", NAME), cx0, 188.0 * u, 20.0 * u, th.text, true);
                 ui.text(&ui.fit(&uninstall_dir.display().to_string(), 12.5 * u, cw), cx0, 214.0 * u, 12.5 * u, th.muted, false);
-                rm_data = switch(&ui, cx0, 256.0 * u, tr(lang, "設定・ライブラリ・キャッシュも削除する", "Also delete settings, library and caches"), rm_data, m, click, u);
+                rm_data = switch(&ui, cx0, 256.0 * u, tr(lang, "設定・履歴・キャッシュも削除する", "Also delete settings, history and caches"), rm_data, m, click, u);
                 if uninstall_global {
                     ui.text(tr(lang, "このPCの全員向けに入っています。", "Installed for everyone on this PC."), cx0, 322.0 * u, 12.0 * u, th.ok, false);
                     ui.text(tr(lang, "アンインストールを押すと、Windows の許可の画面が出ます。", "Windows will ask for permission when you press Uninstall."), cx0, 342.0 * u, 12.0 * u, th.ok, false);
