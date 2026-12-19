@@ -846,9 +846,9 @@ fn left_card(ui: &Ui, t: f32, h: f32, u: f32, busy: bool) {
     let cx = x + w * 0.5;
     let cy = y + ch * 0.42;
     // アルバムアートのような、重なった丸
-    circle(cx, cy, 104.0 * u, if th.dark { alpha(hex(0x8B7CFF, 1.0), 0.16) } else { hex(0xD6C6FF, 0.45) });
-    circle(cx, cy, 84.0 * u, if th.dark { alpha(th.accent, 0.12) } else { hex(0xFFFFFF, 0.75) });
-    let size = 210.0 * u;
+    circle(cx, cy, 116.0 * u, if th.dark { alpha(hex(0x8B7CFF, 1.0), 0.16) } else { hex(0xD6C6FF, 0.45) });
+    circle(cx, cy, 94.0 * u, if th.dark { alpha(th.accent, 0.12) } else { hex(0xFFFFFF, 0.75) });
+    let size = 265.0 * u;
     let bob = (t * 2.0).sin() * 4.0 * u;
     draw_texture_ex(&ui.mascot, cx - size * 0.5, cy - size * 0.5 + bob - 6.0 * u, WHITE, DrawTextureParams { dest_size: Some(vec2(size, size)), rotation: (t * 1.5).sin() * 0.025, ..Default::default() });
     // スプラッシュと同じ 3 つのドット
