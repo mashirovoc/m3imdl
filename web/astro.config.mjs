@@ -5,5 +5,5 @@ export default defineConfig({
   site: "https://m3imdl.mashiro3.com",
   output: "static",
   build: { inlineStylesheets: "auto" },
-  i18n: { defaultLocale: "ja", locales: ["ja", "en"], routing: { prefixDefaultLocale: false } },
+  i18n: { defaultLocale: "ja", locales: ["ja", "en", "zh", "tw", "ko", "de", "fr", "it", "es"], routing: { prefixDefaultLocale: false } },
 });

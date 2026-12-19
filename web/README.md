@@ -1,6 +1,6 @@
 # m3imdl 紹介ページ
 
-Astro (静的出力) と素の CSS で作った、日本語 (`/`) と英語 (`/en/`) の紹介ページと、過去の版を載せるアーカイブ (`/archive/`、`/en/archive/`)。Cloudflare Pages にそのまま置けます。パッケージ管理と実行は bun です。
+Astro (静的出力) と素の CSS で作った、9 言語 (日本語 `/`、英語 `/en/`、簡体字 `/zh/`、繁體中文 `/tw/`、韓国語 `/ko/` ほか) の紹介ページと、過去の版を載せるアーカイブ (`/archive/`、`/<言語>/archive/`)。Cloudflare Pages にそのまま置けます。パッケージ管理と実行は bun です。
 
 ```sh
 bun install
@@ -30,3 +30,8 @@ bun run preview
 ## 画面写真
 
 `src/assets/shots/` の PNG は、アプリのウィンドウを撮って、枠を切り落とし、角を丸めたもの (1100 × 791)。動画は著作権の問題がない、Blender 財団のオープンムービーなどを使うこと。
+
+## フォント
+
+- 見出しと本文は LINE Seed JP。元のフォント (`dev/assets/fonts/`) は大きいので、`src/i18n.ts` に出てくる文字だけに絞った woff2 を `src/assets/fonts/` に置いている。**文言を変えたら、`bun run fonts` で作り直す。**
+- 簡体字・繁体字・韓国語は Noto Sans (`@fontsource-variable`)。文字の範囲ごとに分かれていて、ブラウザは使う範囲のファイルだけを読み込む (ビルドの出力には全部入る)。

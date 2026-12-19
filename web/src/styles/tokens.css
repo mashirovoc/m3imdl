@@ -15,8 +15,9 @@
   --color-accent: oklch(78% 0.12 350); --color-accent-deep: oklch(70% 0.13 330); --color-accent-soft: oklch(38% 0.07 340);
   --color-accent-text: oklch(82% 0.11 350);
   --color-accent-ink: oklch(20% 0.04 320); --color-focus: oklch(82% 0.11 350);
-  --font-display: "LINE Seed JP", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "LINE Seed JP", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "LINE Seed JP", "Noto Sans SC Variable", "Noto Sans KR Variable", "Noto Sans TC Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "LINE Seed JP", "Noto Sans SC Variable", "Noto Sans KR Variable", "Noto Sans TC Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-cjk-sc: "Noto Sans SC Variable", "LINE Seed JP", ui-sans-serif, sans-serif; --font-cjk-ko: "Noto Sans KR Variable", "LINE Seed JP", ui-sans-serif, sans-serif; --font-cjk-tc: "Noto Sans TC Variable", "LINE Seed JP", ui-sans-serif, sans-serif;
   --radius-card: 16px; --radius-pill: 999px; --rule-hair: 1px;
   --shadow-card: 0 1px 2px oklch(18% 0.02 300 / 0.06);
   --tracking-display: -0.02em; --display-weight: 700;

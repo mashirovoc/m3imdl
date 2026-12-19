@@ -7,10 +7,13 @@
 @import url("./base.css");
 
 /* ---- LINE Seed JP: subset to the characters this page uses (scripts/subset-fonts.ts) ---- */
-@font-face { font-family: "LINE Seed JP"; font-weight: 100; font-style: normal; font-display: swap; src: url("../assets/fonts/LINESeedJP-Thin.woff2") format("woff2"); }
 @font-face { font-family: "LINE Seed JP"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/LINESeedJP-Regular.woff2") format("woff2"); }
 @font-face { font-family: "LINE Seed JP"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/LINESeedJP-Bold.woff2") format("woff2"); }
 
+/* Chinese and Korean take their own Noto face first: LINE Seed JP has the Japanese shapes only */
+:lang(zh-Hans) body, :lang(zh-Hans) .btn, :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(zh-Hans) h3, :lang(zh-Hans) dt, :lang(zh-Hans) dd, :lang(zh-Hans) .lang summary { font-family: var(--font-cjk-sc); }
+:lang(zh-Hant) body, :lang(zh-Hant) .btn, :lang(zh-Hant) h1, :lang(zh-Hant) h2, :lang(zh-Hant) h3, :lang(zh-Hant) dt, :lang(zh-Hant) dd, :lang(zh-Hant) .lang summary { font-family: var(--font-cjk-tc); }
+:lang(ko) body, :lang(ko) .btn, :lang(ko) h1, :lang(ko) h2, :lang(ko) h3, :lang(ko) dt, :lang(ko) dd, :lang(ko) .lang summary { font-family: var(--font-cjk-ko); }
 
 /* ---- type ---- */
 :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(zh-Hans) h3, :lang(zh-Hant) h1, :lang(zh-Hant) h2, :lang(zh-Hant) h3, :lang(ko) h1, :lang(ko) h2, :lang(ko) h3 { letter-spacing: 0; line-height: 1.2; }
