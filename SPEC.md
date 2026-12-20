@@ -6,7 +6,7 @@
 - 概要: YouTube などの動画・音声をダウンロードするデスクトップアプリ
 - 技術: Rust + GPUI (gpui-kit) / yt-dlp + ffmpeg + Deno (初回起動時に自動取得)
 - 対象OS: Windows 11 / Windows 10 22H2 (x64)
-- 参考: https://github.com/mashirovoc/kawaiiplayer2 (構成・UI・インストーラー・Web)
+- 参考: https://github.com/mashiro3com/kawaiiplayer2 (構成・UI・インストーラー・Web)
 
 ---
 
